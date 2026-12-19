@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发系统需要什么技术_定制软件开发技术栈_企业级系统开发工具</title>
+<meta name="description" content="开发系统需要什么技术：从前端框架、后端语言、数据库到云原生部署与安全，解析企业级系统开发技术栈选型，帮助团队高效落地定制软件系统。">
+<meta name="keywords" content="开发系统需要什么技术,定制软件开发,系统开发技术栈,后端开发框架,数据库选型,云原生部署">
+<meta name="author" content="星铸开发">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="开发系统需要什么技术_定制软件开发技术栈_企业级系统开发工具">
+<meta property="og:description" content="系统开发技术选型全景解析：前端、后端、数据库、中间件、云原生与安全，帮助团队回答“开发系统需要什么技术”。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-2:#2a8c8c;
+  --brand-3:#7cb8d4;
+  --ink:#17232e;
+  --ink-2:#3d4d5c;
+  --muted:#6a7b8b;
+  --line:#dbe4ec;
+  --bg:#f5f8fb;
+  --bg-soft:#eaf1f7;
+  --white:#ffffff;
+  --warn:#c97a1f;
+  --ok:#1d7d5a;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(23,35,46,.08);
+  --shadow-hover:0 16px 38px rgba(31,95,139,.18);
+  --wrap:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-2)}
+ul,ol{padding-left:1.25rem}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink)}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);letter-spacing:.02em}
+h2{font-size:clamp(1.35rem,2.8vw,1.9rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 1.1rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.1rem;max-width:var(--wrap);margin:0 auto}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.01em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;flex:0 0 auto}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--white);border-radius:10px;
+  padding:.45rem .75rem;font-size:.95rem;color:var(--ink);cursor:pointer;
+}
+.main-nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--bg-soft);color:var(--brand)}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(42,140,140,.20),transparent 60%),
+    radial-gradient(700px 380px at 8% 110%,rgba(31,95,139,.22),transparent 65%),
+    linear-gradient(160deg,#eef5fa 0%,#e6f0f6 55%,#eaf4f2 100%);
+  padding:clamp(2.2rem,6vw,4.2rem) 0 clamp(2.4rem,5vw,3.8rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  color:var(--brand);font-size:.83rem;font-weight:700;padding:.28rem .8rem;border-radius:999px;margin-bottom:.9rem;
+  box-shadow:0 4px 14px rgba(31,95,139,.08);
+}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--brand-2);display:block}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);max-width:60ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.3rem;border-radius:11px;font-weight:700;font-size:.98rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 22px rgba(31,95,139,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(31,95,139,.32);color:#fff}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand)}
+.btn-ghost:hover{background:var(--bg-soft);transform:translateY(-2px)}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);background:#fff}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.6rem}
+.stat{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--brand)}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(2.4rem,5vw,3.9rem) 0}
+.section-head{max-width:70ch;margin-bottom:1.8rem}
+.section-head .kicker{color:var(--brand-2);font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.alt{background:linear-gradient(180deg,#f8fbfd,#eef4f9)}
+
+/* Cards */
+.grid{display:grid;gap:1.1rem}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand-3)}
+.card h3{margin-bottom:.45rem}
+.card p{color:var(--ink-2);font-size:.95rem}
+.card .tagline{font-size:.78rem;font-weight:800;color:var(--brand-2);letter-spacing:.06em}
+.card ul{margin:.2rem 0 0;font-size:.92rem;color:var(--ink-2)}
+.card ul li{margin-bottom:.25rem}
+.card-bottom{margin-top:auto;padding-top:.9rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.chip{
+  display:inline-block;background:var(--bg-soft);color:var(--brand);font-size:.78rem;font-weight:700;
+  padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);
+}
+.card-media{border-radius:12px;overflow:hidden;margin:-.2rem -.2rem 1rem;background:var(--bg-soft)}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .35s}
+.card:hover .card-media img{transform:scale(1.04)}
+
+/* Filter + search */
+.toolbar{
+  display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;margin-bottom:1.3rem;
+}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;min-width:0}
+.search-box input{
+  flex:1;min-width:0;padding:.6rem .85rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+  color:var(--ink);background:#fbfdfe;
+}
+.search-box input:focus{border-color:var(--brand);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(31,95,139,.12)}
+.filter-tags{display:flex;gap:.45rem;flex-wrap:wrap}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.87rem;font-weight:600;
+  padding:.4rem .85rem;border-radius:999px;cursor:pointer;transition:all .18s;
+}
+.tag-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.tag-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+.empty{display:none;text-align:center;color:var(--muted);padding:2rem 1rem;border:1px dashed var(--line);border-radius:14px;background:#fff}
+
+/* Interaction row */
+.actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);background:#fbfdfe;
+  color:var(--ink-2);border-radius:999px;padding:.32rem .7rem;font-size:.83rem;cursor:pointer;
+  transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand-3);color:var(--brand);background:#fff}
+.mini-btn.liked{background:#fdeff0;border-color:#e8b4b9;color:#b23544}
+.mini-btn.saved{background:#eef6f4;border-color:#a7d5cb;color:var(--ok)}
+.mini-btn:active{transform:scale(.96)}
+
+/* Process timeline */
+.timeline{position:relative;display:grid;gap:1rem}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.05rem;transition:box-shadow .2s,border-color .2s;
+}
+.step:hover{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.step-num{
+  width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:1rem;
+}
+.step h3{margin-bottom:.3rem}
+.step p{margin-bottom:0;color:var(--ink-2);font-size:.95rem}
+
+/* Compare table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.93rem}
+caption{text-align:left;padding:.9rem 1rem .2rem;color:var(--muted);font-size:.88rem}
+th,td{padding:.75rem 1rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--bg-soft);color:var(--brand);font-weight:800}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcfe}
+td strong{color:var(--ink)}
+
+/* FAQ */
+.faq{display:grid;gap:.6rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-question{
+  width:100%;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  background:none;border:none;text-align:left;padding:.95rem 1.05rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;
+}
+.faq-question:hover{background:var(--bg-soft)}
+.faq-question .plus{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--bg-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;transition:transform .22s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-answer{display:none;padding:0 1.05rem 1rem;color:var(--ink-2);font-size:.95rem;border-top:1px solid var(--line)}
+.faq-item.open .faq-answer{display:block}
+.faq-answer p{margin-top:.8rem}
+
+/* Article / news */
+.news-list{display:grid;gap:.9rem}
+.news-item{display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem;transition:box-shadow .2s,border-color .2s}
+.news-item:hover{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.news-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.news-item h3{font-size:1.02rem;margin-bottom:.2rem}
+.news-item p{font-size:.9rem;color:var(--ink-2);margin:0}
+.meta{font-size:.8rem;color:var(--muted)}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,#1c4f74,#236f78);color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;box-shadow:var(--shadow);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#dbeaf3;margin-bottom:0}
+.cta-form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:1rem}
+.cta-form label{display:block;font-size:.85rem;color:#dbeaf3;margin-bottom:.35rem}
+.cta-form input{width:100%;padding:.6rem .8rem;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.95);color:var(--ink);font-size:.95rem;margin-bottom:.7rem}
+.cta-form .btn{width:100%;background:#fff;color:var(--brand)}
+.cta-form .btn:hover{background:#eaf4f9}
+
+/* Footer */
+.site-footer{background:#14232f;color:#c7d5e1;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer a{color:#c7d5e1;font-size:.92rem}
+.site-footer a:hover{color:#8fd0d0}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin-bottom:.4rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:#8ea1b2;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-brand p{font-size:.92rem;color:#a9bccb;max-width:38ch}
+
+/* Floating */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.05rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:80;
+  background:var(--ink);color:#fff;padding:.62rem 1.05rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:1.1rem;
+  background:rgba(15,28,38,.55);backdrop-filter:blur(3px);
+}
+.modal.show{display:grid}
+.modal-card{
+  width:100%;max-width:520px;background:#fff;border-radius:16px;padding:1.4rem;box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+.modal-card h3{margin-bottom:.5rem}
+.modal-card p{color:var(--ink-2);font-size:.95rem}
+.modal-close{
+  float:right;border:1px solid var(--line);background:#fff;border-radius:9px;width:32px;height:32px;
+  cursor:pointer;color:var(--ink-2);font-size:1rem;
+}
+.modal-close:hover{background:var(--bg-soft);color:var(--brand)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{order:-1}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 1.1rem 1rem;box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.6rem .7rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr}
+  .news-item{grid-template-columns:86px 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .step{grid-template-columns:1fr}
+  .step-num{width:38px;height:38px}
+  section{padding:2rem 0}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+  body{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="开发系统需要什么技术 首页">
+      <span class="logo-mark" aria-hidden="true">星</span>
+      <span>开发系统需要什么技术</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">技术全景</a></li>
+        <li><a href="#stack">技术栈选型</a></li>
+        <li><a href="#process">落地流程</a></li>
+        <li><a href="#compare">方案对比</a></li>
+        <li><a href="#news">行业动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><i aria-hidden="true"></i>技术选型实践指南</span>
+        <h1 id="heroTitle">开发系统需要什么技术？一份面向企业的完整技术栈清单</h1>
+        <p class="lead">开发系统需要什么技术，取决于业务规模、团队能力与交付节奏。本页从界面层、服务层、数据层、集成层与运维层五个维度拆解企业级系统开发技术栈，给出可落地的组合建议、成本取舍与风险清单，帮助产品与研发负责人把“开发系统需要什么技术”这道题算清楚。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#stack">查看技术栈清单</a>
+          <a class="btn btn-ghost" href="#contact">获取选型建议</a>
+        </div>
+        <div class="hero-stats" aria-label="平台能力数据">
+          <div class="stat"><b>5 层</b><span>技术架构分层</span></div>
+          <div class="stat"><b>12 类</b><span>核心技术栈</span></div>
+          <div class="stat"><b>4 周</b><span>最小可用系统</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=70" alt="工程师在屏幕前编写代码，展示开发系统需要什么技术的实际工作场景" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">技术全景</span>
+        <h2 id="overviewTitle">开发系统需要什么技术：先看五层架构，再谈具体工具</h2>
+        <p>很多团队一提到“开发系统需要什么技术”，第一反应是语言和框架之争。实际上，语言只是最表层的一块拼图。一个能稳定运行三年的业务系统，通常由界面层、服务层、数据层、集成层与运维层共同支撑。先确定分层边界，再选择具体技术，能显著降低后期重构成本。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tagline">界面层</span>
+          <h3>前端与交互体验</h3>
+          <p>界面层负责把业务流程翻译成清晰的操作路径。现代系统大多采用组件化框架、状态管理与响应式布局，并配合设计系统保证一致性。</p>
+          <ul>
+            <li>组件化框架：Vue、React、Angular</li>
+            <li>构建工具：Vite、Webpack</li>
+            <li>类型约束：TypeScript</li>
+            <li>样式体系：CSS 变量与 Grid/Flexbox</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tagline">服务层</span>
+          <h3>后端业务逻辑与接口</h3>
+          <p>服务层承载权限、流程、计算与对外接口。单体与微服务并非非此即彼，关键是按团队规模和发布频率决定拆分粒度。</p>
+          <ul>
+            <li>语言：Java、Go、Python、Node.js、C#</li>
+            <li>框架：Spring Boot、Gin、Django、FastAPI</li>
+            <li>接口风格：RESTful、GraphQL、gRPC</li>
+            <li>鉴权：JWT、OAuth2、RBAC 权限模型</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tagline">数据层</span>
+          <h3>存储、检索与缓存</h3>
+          <p>数据层决定系统的上限。交易数据、日志数据、搜索数据与缓存数据应分别选型，避免用同一种库解决所有问题。</p>
+          <ul>
+            <li>关系库：MySQL、PostgreSQL</li>
+            <li>缓存：Redis、本地缓存</li>
+            <li>检索：Elasticsearch、向量检索</li>
+            <li>消息：Kafka、RabbitMQ</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tagline">集成层</span>
+          <h3>第三方对接与数据交换</h3>
+          <p>企业系统几乎不可能孤立存在。支付、短信、地图、电子签、财税与政务接口，都需要稳定的集成策略与失败重试机制。</p>
+          <ul>
+            <li>接口网关与限流熔断</li>
+            <li>定时任务与异步补偿</li>
+            <li>数据同步与对账机制</li>
+            <li>开放平台与 SDK 封装</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tagline">运维层</span>
+          <h3>部署、监控与安全</h3>
+          <p>系统的可用性来自运维层。容器化、持续集成、日志追踪与告警闭环，让问题在用户感知之前被发现。</p>
+          <ul>
+            <li>容器与编排：Docker、Kubernetes</li>
+            <li>流水线：GitLab CI、Jenkins</li>
+            <li>监控：Prometheus、Grafana、链路追踪</li>
+            <li>安全：HTTPS、WAF、审计日志</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tagline">协作层</span>
+          <h3>需求、文档与测试</h3>
+          <p>技术选型之外，协作方式同样属于“开发系统需要什么技术”的答案范围。清晰的接口文档、自动化测试与版本规范能减少大量返工。</p>
+          <ul>
+            <li>接口文档：OpenAPI、Swagger</li>
+            <li>测试：单元测试、接口测试、端到端测试</li>
+            <li>版本管理：Git 分支策略</li>
+            <li>代码评审与静态检查</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack / interactive filter -->
+  <section id="stack" class="alt" aria-labelledby="stackTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">技术栈选型</span>
+        <h2 id="stackTitle">按场景挑选：开发系统需要什么技术才能少走弯路</h2>
+        <p>下面按常见业务场景整理技术组合。你可以用搜索框或标签筛选快速定位：后台管理系统、电商交易系统、数据分析平台、移动端配套服务、对公业务系统与内部协同工具。每一项都标注了推荐技术、适用规模与典型取舍。</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="search-box">
+          <label for="stackSearch" class="sr-only" style="position:absolute;left:-9999px">搜索技术栈</label>
+          <input id="stackSearch" type="search" placeholder="搜索技术、场景或关键词，例如 Redis、权限、交易" autocomplete="off">
+          <button class="tag-btn" type="button" id="clearSearch">清空</button>
+        </div>
+        <div class="filter-tags" role="group" aria-label="场景标签筛选">
+          <button class="tag-btn" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag-btn" data-tag="后台" aria-pressed="false">后台管理</button>
+          <button class="tag-btn" data-tag="交易" aria-pressed="false">交易履约</button>
+          <button class="tag-btn" data-tag="数据" aria-pressed="false">数据分析</button>
+          <button class="tag-btn" data-tag="移动" aria-pressed="false">移动配套</button>
+          <button class="tag-btn" data-tag="对公" aria-pressed="false">对公业务</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite">当前显示 6 个技术选型方案。</p>
+
+      <div class="grid grid-3" id="stackGrid">
+        <article class="card stack-card" data-tags="后台 数据 对公">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=640&q=70" alt="数据看板界面，对应后台管理与数据分析系统的技术选型" loading="lazy" width="640" height="400">
+          </div>
+          <span class="tagline">后台管理</span>
+          <h3>企业级后台管理系统</h3>
+          <p>面向内部运营与多角色审批。重点是权限粒度、表单复杂度与列表性能，推荐前后端分离加统一网关。</p>
+          <ul>
+            <li>前端：Vue 3 + TypeScript + 组件库</li>
+            <li>后端：Spring Boot 或 NestJS</li>
+            <li>数据：PostgreSQL + Redis</li>
+            <li>权限：RBAC + 数据行级权限</li>
+          </ul>
+          <div class="card-bottom">
+            <span class="chip">适用 10–500 人团队</span>
+            <span class="chip">交付周期 4–10 周</span>
+          </div>
+          <div class="actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">36</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-copy="开发系统需要什么技术：企业级后台管理系统常用 Vue 3 + Spring Boot + PostgreSQL">复制要点</button>
+          </div>
+        </article>
+
+        <article class="card stack-card" data-tags="交易 移动">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=640&q=70" alt="线上交易与支付流程，展示交易履约系统的技术组合" loading="lazy" width="640" height="400">
+          </div>
+          <span class="tagline">交易履约</span>
+          <h3>电商与交易类系统</h3>
+          <p>高并发下单与库存一致性是核心难点。需要引入消息队列削峰、分布式缓存与订单状态机，保证幂等。</p>
+          <ul>
+            <li>前端：React 或小程序原生</li>
+            <li>后端：Go 微服务 + 网关限流</li>
+            <li>数据：MySQL 分库分表 + Redis</li>
+            <li>中间件：Kafka、XXL-Job</li>
+          </ul>
+          <div class="card-bottom">
+            <span class="chip">峰值 5000 QPS</span>
+            <span class="chip">强调幂等与对账</span>
+          </div>
+          <div class="actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">58</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-copy="开发系统需要什么技术：交易类系统常用 Go 微服务 + MySQL 分库分表 + Redis + Kafka">复制要点</button>
+          </div>
+        </article>
+
+        <article class="card stack-card" data-tags="数据 后台">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=640&q=70" alt="数据分析流水线示意图，对应该场景的数据处理技术栈" loading="lazy" width="640" height="400">
+          </div>
+          <span class="tagline">数据分析</span>
+          <h3>数据分析与报表平台</h3>
+          <p>关注多源数据汇聚、指标口径统一与查询性能。推荐离线批处理加实时流处理的双链路架构。</p>
+          <ul>
+            <li>采集：Flink、DataX</li>
+            <li>存储：ClickHouse、Doris</li>
+            <li>调度：Airflow、DolphinScheduler</li>
+            <li>展示：可视化图表与自助取数</li>
+          </ul>
+          <div class="card-bottom">
+            <span class="chip">千亿级明细查询</span>
+            <span class="chip">指标口径治理</span>
+          </div>
+          <div class="actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">27</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-copy="开发系统需要什么技术：数据分析平台常用 Flink + ClickHouse + Airflow 组合">复制要点</button>
+          </div>
+        </article>
+
+        <article class="card stack-card" data-tags="移动 后台">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=640&q=70" alt="手机应用与后端服务联调场景，展示移动配套服务技术" loading="lazy" width="640" height="400">
+          </div>
+          <span class="tagline">移动配套</span>
+          <h3>移动端与小程序服务</h3>
+          <p>移动系统强调接口轻量、首屏速度与弱网容错。后端需要为多端提供统一 BFF 层，减少端侧适配成本。</p>
+          <ul>
+            <li>端侧：小程序、Flutter、React Native</li>
+            <li>后端：Node.js 或 Python FastAPI</li>
+            <li>网关：统一鉴权、灰度发布</li>
+            <li>推送：消息推送与离线补偿</li>
+          </ul>
+          <div class="card-bottom">
+            <span class="chip">多端一套接口</span>
+            <span class="chip">首屏 1.5 秒内</span>
+          </div>
+          <div class="actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">41</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-copy="开发系统需要什么技术：移动配套服务常用 FastAPI + BFF 网关 + 消息推送">复制要点</button>
+          </div>
+        </article>
+
+        <article class="card stack-card" data-tags="对公 交易">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=70" alt="团队讨论对公业务系统建设，体现合规与集成技术需求" loading="lazy" width="640" height="400">
+          </div>
+          <span class="tagline">对公业务</span>
+          <h3>对公审批与流程系统</h3>
+          <p>流程长、角色多、留痕要求高。技术重点是工作流引擎、电子签章、审计日志与多级审批的版本管理。</p>
+          <ul>
+            <li>流程：Flowable、Camunda</li>
+            <li>签章：电子签名与存证接口</li>
+            <li>日志：操作审计与数据变更追踪</li>
+            <li>集成：对接财税与政务平台</li>
+          </ul>
+          <div class="card-bottom">
+            <span class="chip">多级审批</span>
+            <span class="chip">全链路留痕</span>
+          </div>
+          <div class="actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">19</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-copy="开发系统需要什么技术：对公审批系统常用 Flowable 工作流引擎 + 电子签章 + 审计日志">复制要点</button>
+          </div>
+        </article>
+
+        <article class="card stack-card" data-tags="后台 数据 移动">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&q=70" alt="团队协作与内部协同工具开发场景，展示协同系统技术选型" loading="lazy" width="640" height="400">
+          </div>
+          <span class="tagline">内部协同</span>
+          <h3>内部协同与知识工具</h3>
+          <p>协同类系统强调实时性与易用性。需要注意文档编辑冲突、消息即时性以及第三方登录的整体体验。</p>
+          <ul>
+            <li>实时通信：WebSocket、SSE</li>
+            <li>全文检索：Elasticsearch</li>
+            <li>存储：对象存储 + CDN</li>
+            <li>身份：单点登录 SSO</li>
+          </ul>
+          <div class="card-bottom">
+            <span class="chip">实时协作</span>
+            <span class="chip">统一身份认证</span>
+          </div>
+          <div class="actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">33</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-copy="开发系统需要什么技术：协同工具常用 WebSocket + Elasticsearch + 对象存储 + SSO">复制要点</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState">没有匹配的技术方案，试试“Redis”“权限”“交易”等关键词。</div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">落地流程</span>
+        <h2 id="processTitle">从需求到上线：六个阶段看懂系统开发技术如何落地</h2>
+        <p>技术清单只是起点，真正的难点在于把技术嵌入交付节奏。一个成熟团队通常按照六个阶段推进：需求澄清、架构设计、迭代开发、联调测试、灰度上线与持续运营。每个阶段都对应不同的技术关注点。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-num" aria-hidden="true">1</div>
+          <div>
+            <h3>需求澄清与边界确认</h3>
+            <p>先把“开发系统需要什么技术”转化为“系统必须支撑哪些业务动作”。梳理角色、权限、流程节点与数据口径，输出用例清单与验收标准。此阶段不着急定框架，但要明确性能量级与合规要求，因为这两项会直接决定后续技术路线。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">2</div>
+          <div>
+            <h3>技术架构与选型评审</h3>
+            <p>围绕团队现有能力选择技术栈，记录选型理由与替代方案。重点评审数据模型、接口规范、权限体系和部署拓扑。经验表明，初期过度拆分服务会显著拖慢交付，建议先用模块化单体跑通业务，再按压力点拆分。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">3</div>
+          <div>
+            <h3>迭代开发与接口联调</h3>
+            <p>按两周一个迭代推进，每个迭代必须交付可演示的功能。前端与后端先约定接口文档，使用 Mock 数据并行开发；数据库变更走迁移脚本，避免手工改表导致环境不一致。代码评审聚焦边界条件与异常处理。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">4</div>
+          <div>
+            <h3>测试、压测与安全加固</h3>
+            <p>单元测试覆盖核心计算逻辑，接口测试覆盖鉴权与越权场景，端到端测试覆盖关键业务链路。上线前进行一轮压测，关注慢查询与连接池瓶颈；同时完成依赖漏洞扫描、敏感信息脱敏与操作日志审计。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">5</div>
+          <div>
+            <h3>灰度上线与数据迁移</h3>
+            <p>采用蓝绿或灰度发布降低风险，先小范围放量再全量。历史数据迁移需要预先做字段映射与清洗验证，并保留回滚方案。上线窗口内安排值班，监控错误率、响应时间与队列积压三个核心指标。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">6</div>
+          <div>
+            <h3>持续运营与演进</h3>
+            <p>系统上线只是开始。通过埋点分析使用路径，定期清理低效功能；按季度复盘架构瓶颈，决定何时引入缓存、分库或消息队列。技术债务要纳入排期，否则半年后会以更高成本偿还。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section id="compare" class="alt" aria-labelledby="compareTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">方案对比</span>
+        <h2 id="compareTitle">几种主流技术路线对比：开发系统需要什么技术更合适</h2>
+        <p>同样回答“开发系统需要什么技术”，不同路线的成本结构差异很大。下表从上手难度、性能表现、适用团队与主要风险四个角度比较常见组合，供选型会议直接引用。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>主流系统开发技术路线对比（2026 年实践参考）</caption>
+          <thead>
+            <tr>
+              <th scope="col">技术路线</th>
+              <th scope="col">典型组合</th>
+              <th scope="col">上手难度</th>
+              <th scope="col">适用团队</th>
+              <th scope="col">主要风险</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Java 企业级路线</strong></td>
+              <td>Spring Boot + MyBatis + MySQL + Redis</td>
+              <td>中等</td>
+              <td>中大型团队、金融与政务项目</td>
+              <td>配置较重，初期搭建成本高</td>
+            </tr>
+            <tr>
+              <td><strong>Go 高并发路线</strong></td>
+              <td>Gin + PostgreSQL + Kafka</td>
+              <td>中等</td>
+              <td>有并发压力的交易与网关系统</td>
+              <td>生态相对分散，需要自行补齐组件</td>
+            </tr>
+            <tr>
+              <td><strong>Python 快速交付路线</strong></td>
+              <td>FastAPI + PostgreSQL + Redis</td>
+              <td>低</td>
+              <td>数据类工具与小团队 MVP</td>
+              <td>高并发场景需额外优化</td>
+            </tr>
+            <tr>
+              <td><strong>Node.js 全栈路线</strong></td>
+              <td>NestJS + Prisma + MySQL</td>
+              <td>低</td>
+              <td>前后端统一技术栈的团队</td>
+              <td>CPU 密集任务表现一般</td>
+            </tr>
+            <tr>
+              <td><strong>云原生托管路线</strong></td>
+              <td>Serverless + 托管数据库 + 对象存储</td>
+              <td>低</td>
+              <td>人力有限、追求快速上线</td>
+              <td>供应商锁定与费用弹性需评估</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">行业动态</span>
+        <h2 id="newsTitle">近期系统开发资讯与技术观察</h2>
+        <p>围绕系统开发技术栈的更新节奏，行业关注点正在从“用什么框架”转向“如何控制复杂度与成本”。以下是团队近期整理的技术观察，帮助你在回答“开发系统需要什么技术”时把握新变化。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=300&q=70" alt="笔记本电脑上的代码与监控面板，对应系统性能优化动态" loading="lazy" width="240" height="240">
+          <div>
+            <h3>可观测性成为企业系统默认配置</h3>
+            <p>越来越多的系统开发项目把日志、指标与链路追踪纳入基础建设，而非上线后补救。选型时建议确认框架是否原生支持上下文追踪，避免后期改造接口。</p>
+            <p class="meta">2026-11-18 · 技术观察</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">23</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=300&q=70" alt="服务器机柜与网络设备，对应数据库与基础设施技术动态" loading="lazy" width="240" height="240">
+          <div>
+            <h3>数据库选型更强调“分层思维”</h3>
+            <p>把交易数据、分析数据与缓存数据分开选型已成共识。关系库负责一致性，列式库负责查询效率，缓存负责削峰，这种组合能明显降低单一数据库的维护压力。</p>
+            <p class="meta">2026-11-05 · 选型指南</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">17</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=300&q=70" alt="开发者审核代码界面，对应接口规范与安全实践动态" loading="lazy" width="240" height="240">
+          <div>
+            <h3>接口契约先行，减少跨端联调成本</h3>
+            <p>先写接口文档再开发，已经成为多端协作项目的默认流程。统一错误码、分页结构与鉴权约定，可以显著减少前后端反复沟通的时间。</p>
+            <p class="meta">2026-10-22 · 实践分享</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">31</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=300&q=70" alt="移动端应用测试场景，对应移动系统技术动态" loading="lazy" width="240" height="240">
+          <div>
+            <h3>移动配套服务转向轻量网关</h3>
+            <p>多端共存的项目更倾向于在后端增加统一接入层，由网关完成鉴权、聚合与灰度，端侧只关注界面与状态，整体迭代速度得到提升。</p>
+            <p class="meta">2026-10-09 · 产品技术</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">14</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于“开发系统需要什么技术”的常见疑问</h2>
+        <p>以下问题来自实际项目沟通中的高频提问，覆盖技术选型、团队配置、成本控制与安全合规等方向。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>小团队开发系统需要什么技术，能否只选一套全栈方案？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>可以。小团队最怕技术栈分散导致维护成本上升。常见做法是前端使用 Vue 或 React，后端统一采用 Node.js 或 Python，配合一种关系数据库与一种缓存。等业务量上来后再按瓶颈拆分服务，比一开始就上微服务更稳妥。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>系统开发一定要用微服务吗？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>不必。微服务的价值在于独立部署与团队自治，代价是分布式复杂度。多数中小型系统用模块化单体就能支撑，只要模块边界清楚、接口规范统一，未来拆分并不困难。判断标准是发布频率与团队规模，而不是概念潮流。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>数据库应该选 MySQL 还是 PostgreSQL？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>两者都能胜任绝大多数业务。MySQL 生态成熟、运维资料多；PostgreSQL 在复杂查询、数组与 JSON 处理、扩展能力上更灵活。若系统包含较多复杂统计与地理数据处理，可优先考虑 PostgreSQL；若团队已有成熟 MySQL 运维体系，则沿用以降低风险。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>安全方面开发系统需要什么技术保障？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>基础项包括全站 HTTPS、统一身份认证与权限校验、输入参数过滤、SQL 注入与 XSS 防护、敏感字段加密存储、操作审计日志以及依赖组件的漏洞扫描。对公业务还需要补充数据脱敏、访问留痕与定期权限复核机制。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>如何判断技术选型是否合理，有没有可量化的标准？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>建议关注四个指标：核心接口的响应时间与错误率、新功能从开发到上线的周期、线上故障的平均恢复时间、以及每月基础设施成本。选型合理的系统，这四个指标会随着业务增长保持平稳，而不是同步恶化。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>系统上线后还能更换技术栈吗？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>可以，但要有边界。推荐围绕具体模块逐步替换，而不是整体重写。先通过接口层隔离新旧实现，让流量按比例切换，验证稳定后再下线旧模块。这样能把风险控制在可回滚的范围内。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="contactTitle">需要一份贴合业务的系统技术选型建议？</h2>
+          <p>留下需求方向，我们的架构顾问会结合你的业务规模、团队能力与上线时间，整理一份包含技术清单、阶段排期与成本估算的建议书，帮助你快速回答“开发系统需要什么技术”。</p>
+        </div>
+        <form class="cta-form" id="contactForm" novalidate>
+          <label for="contactEmail">工作邮箱</label>
+          <input id="contactEmail" name="email" type="email" placeholder="name@company.com" autocomplete="email" required>
+          <button class="btn" type="submit">提交咨询</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <h3>开发系统需要什么技术</h3>
+      <p>一个聚焦企业级系统开发技术栈与实践流程的知识平台，持续输出选型方法、架构经验与落地建议。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul class="footer-links">
+        <li><a href="#overview">技术全景</a></li>
+        <li><a href="#stack">技术栈选型</a></li>
+        <li><a href="#process">落地流程</a></li>
+        <li><a href="#compare">方案对比</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>内容方向</h3>
+      <ul class="footer-links">
+        <li><a href="#stack">后台管理系统技术</a></li>
+        <li><a href="#stack">交易系统架构</a></li>
+        <li><a href="#stack">数据分析平台</a></li>
+        <li><a href="#faq">常见技术问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系与反馈</h3>
+      <ul class="footer-links">
+        <li><a href="#contact">提交技术咨询</a></li>
+        <li><a href="#news">行业动态</a></li>
+        <li><a href="#top">回到页面顶部</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 开发系统需要什么技术 · 技术选型与系统开发知识平台</span>
+    <span>内容更新日期：2026-12-03</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" id="modalClose" aria-label="关闭">✕</button>
+    <h3 id="authorModalTitle">内容与作者信息</h3>
+    <p>本页内容由企业系统开发技术团队整理，成员来自后台系统、交易平台与数据平台项目，长期参与技术选型评审与架构设计。</p>
+    <p>内容基于实际项目复盘编写，围绕“开发系统需要什么技术”提供结构化的技术栈说明，方便团队在选型会议中直接讨论与比较。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Active nav on scroll */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* Search + tag filter */
+  var searchInput = document.getElementById('stackSearch');
+  var clearBtn = document.getElementById('clearSearch');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-tags .tag-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.stack-card'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyState = document.getElementById('emptyState');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var text = card.textContent.toLowerCase();
+      var tagOk = currentTag === 'all' || tags.indexOf(currentTag) > -1;
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultNote.textContent = '当前显示 ' + visible + ' 个技术选型方案' + (kw ? '，关键词：“' + searchInput.value.trim() + '”' : '') + '。';
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  }
+  searchInput.addEventListener('input', applyFilter);
+  clearBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* Likes */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        countEl.textContent = Math.max(0, n - 1);
+        showToast('已取消标记有用');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        showToast('已标记为有用');
+      }
+    });
+  });
+
+  /* Save */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.classList.toggle('saved', !saved);
+      btn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* Copy */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('要点已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动选取');
+        });
+      }else{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); showToast('要点已复制到剪贴板'); }
+        catch(e){ showToast('复制失败，请手动选取'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-question').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Contact form */
+  var form = document.getElementById('contactForm');
+  var emailInput = document.getElementById('contactEmail');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = emailInput.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      showToast('请输入有效的工作邮箱');
+      emailInput.focus();
+      return;
+    }
+    showToast('咨询已提交，我们会尽快联系你');
+    form.reset();
+  });
+
+  /* Author modal triggered by footer brand */
+  var modal = document.getElementById('authorModal');
+  var modalClose = document.getElementById('modalClose');
+  var brandLink = document.querySelector('.footer-brand h3');
+  if(brandLink){
+    brandLink.style.cursor = 'pointer';
+    brandLink.setAttribute('title','查看内容与作者信息');
+    brandLink.addEventListener('click', function(){ modal.classList.add('show'); });
+  }
+  modalClose.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modal.classList.remove('show');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      "name": "开发系统需要什么技术",
+      "url": "#",
+      "inLanguage": "zh-CN",
+      "description": "解析开发系统需要什么技术，覆盖前端、后端、数据库、中间件、云原生部署与安全，提供技术栈选型与落地流程参考。"
+    },
+    {
+      "@type": "Organization",
+      "@id": "#organization",
+      "name": "开发系统需要什么技术",
+      "description": "企业级系统开发技术选型与架构实践知识平台。",
+      "foundingDate": "2021-06-01"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "#faqpage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "小团队开发系统需要什么技术，能否只选一套全栈方案？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。小团队可采用前端 Vue 或 React，后端统一 Node.js 或 Python，配合一种关系数据库与一种缓存，待业务量上升后再按瓶颈拆分服务。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "系统开发一定要用微服务吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不必。微服务带来独立部署与团队自治，也增加分布式复杂度。多数中小型系统用模块化单体即可支撑，判断标准是发布频率与团队规模。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "安全方面开发系统需要什么技术保障？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "包括全站 HTTPS、统一身份认证与权限校验、输入过滤、SQL 注入与 XSS 防护、敏感字段加密、操作审计日志与依赖漏洞扫描。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "#top"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "开发系统需要什么技术",
+          "item": "#stack"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
